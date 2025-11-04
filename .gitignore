@@ -1,0 +1,11 @@
+# Archivos y carpetas de PyInstaller
+/dist
+/build
+*.spec
+
+# Archivos de Python
+/__pycache__/
+*.pyc
+
+# Archivos del IDE (PyCharm)
+.idea/

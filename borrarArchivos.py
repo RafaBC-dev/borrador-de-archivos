@@ -17,7 +17,7 @@ if not os.path.isdir(target_path):
 #Preguntamos extension
 extension = input("¿Qué extensión de archivos quieres borrar? (ej: .txt, .log, .tmp): ")
 
-#Validamos ortografia extension
+#Validamos ortografía extension
 if not extension.startswith('.'):
     print("Error: La extensión debe empezar con un '.' (ej: '.txt')")
     sys.exit() #paramos el script
@@ -46,13 +46,13 @@ for root, dirs, files in os.walk(target_path):
             archivos_a_borrar.append(path_completo)
             
 
-#Mostramos los resultados de la busqueda
+#Mostramos los resultados de la búsqueda
 if not archivos_a_borrar:
     print(f"No se encontraron archivos '{extension}'>>> Cerrando script...")
     time.sleep(1.5)
     sys.exit()
 else:
-    print(f"Se econtraron {len(archivos_a_borrar)} archivos!:")
+    print(f"Se encontraron {len(archivos_a_borrar)} archivos!:")
 
 for path_completo in archivos_a_borrar:
     print(f" -> {path_completo}")
@@ -61,9 +61,9 @@ for path_completo in archivos_a_borrar:
 print("-" * 30)
 
 
-# Creamos la opcion de seleccionar si quiere eliminarlos o no
+# Creamos la opción de seleccionar si quiere eliminarlos o no
 
-#Preparo la situacion en la que el usuario pulse manualmente salir del script (normalmente ctrl + c)
+#Preparo la situación en la que el usuario pulse manualmente salir del script (normalmente ctrl + c)
 try: 
     respuesta = input(f"¿Estas seguro de que quieres borrar estos {len(archivos_a_borrar)} archivos? [y/n]: ")
 except KeyboardInterrupt:
@@ -71,7 +71,7 @@ except KeyboardInterrupt:
     time.sleep(0.5)
     sys.exit()
 
-#Aqui hago los dos casos
+#Aquí hago los dos casos
 if respuesta.lower() == 'y':
     print("\nBorrando...")
     time.sleep(0.5)
@@ -80,7 +80,7 @@ if respuesta.lower() == 'y':
         try:
             os.remove(path_completo)
             print(f" [BORRADO] {path_completo}")
-        except OSError as e: #Si diera algun error, apareceria esto en vez de petar
+        except OSError as e: #Si diera algún error, aparecería esto en vez de petar
             print(f"  [ERROR] No se pudo borrar {path_completo}: {e}")
             
     print("\n¡Limpieza completada!")
@@ -90,4 +90,5 @@ elif respuesta.lower() == 'n' :
 else:
     print(f"\nRespuesta '{respuesta}' no reconocida. Operación cancelada por seguridad.")
 
-
+print("Proceso de borrado completado.")
+input("Presiona Enter para salir...")
